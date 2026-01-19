@@ -1,15 +1,17 @@
-import 'package:crud_project/RestAPI/RestClient.dart';
-import 'package:crud_project/styl/style.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:crud_project/RestAPI/rest_client.dart';
 import 'package:flutter/material.dart';
 
-class Productcreatescreen extends StatefulWidget {
+import '../style/style.dart';
+
+class ProductCreateScreen extends StatefulWidget {
+  const ProductCreateScreen({super.key});
+
   @override
-  State<Productcreatescreen> createState() => _ProductcreatescreenState();
+  State<ProductCreateScreen> createState() => _ProductCreateScreenState();
 }
 
-class _ProductcreatescreenState extends State<Productcreatescreen> {
-  Map<String, String> FormValues = {
+class _ProductCreateScreenState extends State<ProductCreateScreen> {
+  Map<String, String> formValues = {
     "Img": "",
     "ProductCode": "",
     "ProductName": "",
@@ -17,34 +19,34 @@ class _ProductcreatescreenState extends State<Productcreatescreen> {
     "TotalPrice": "",
     "UnitPrice": "",
   };
-  bool Loading = false;
+  bool loading = false;
 
-  InputOnChange(Mapkey, Textvalue) {
+  inputOnChange(mapKey, textValue) {
     setState(() {
-      FormValues.update(Mapkey, (value) => Textvalue);
+      formValues.update(mapKey, (value) => textValue);
     });
   }
 
-  FormOnSubmit() async {
-    if (FormValues['Img']!.length == 0) {
+  formOnSubmit() async {
+    if (formValues['Img']!.length == 0) {
       ErroToast('Image Link Required !');
-    } else if (FormValues['ProductCode']!.length == 0) {
+    } else if (formValues['ProductCode']!.length == 0) {
       ErroToast('Product Code Required !');
-    } else if (FormValues['ProductName']!.length == 0) {
+    } else if (formValues['ProductName']!.length == 0) {
       ErroToast('Product Name Required !');
-    } else if (FormValues['Qty']!.length == 0) {
+    } else if (formValues['Qty']!.length == 0) {
       ErroToast('Product Qty Required !');
-    } else if (FormValues['TotalPrice']!.length == 0) {
+    } else if (formValues['TotalPrice']!.length == 0) {
       ErroToast('Total Price Required !');
-    } else if (FormValues['UnitPrice']!.length == 0) {
+    } else if (formValues['UnitPrice']!.length == 0) {
       ErroToast('Unit Price Required !');
     } else {
       setState(() {
-        Loading = true;
+        loading = true;
       });
-      await ProductCreatRequest(FormValues);
+      await productCreateRequest(formValues);
       setState(() {
-        Loading = false;
+        loading = false;
       });
     }
   }
@@ -65,87 +67,85 @@ class _ProductcreatescreenState extends State<Productcreatescreen> {
         children: [
           ScreenBackground(context),
           Container(
-            child: Loading ? (Center(child: CircularProgressIndicator()))
+            child: loading ? (Center(child: CircularProgressIndicator()))
                 : ((SingleChildScrollView(
                     padding: EdgeInsets.all(20),
                     child: Column(
                       children: [
                         TextFormField(
-                          onChanged: (Textvalue) {
-                            InputOnChange("ProductName", Textvalue);
+                          onChanged: (textValue) {
+                            inputOnChange("ProductName", textValue);
                           },
                           decoration: AppInputDecoration('Product Name'),
                         ),
                         SizedBox(height: 20),
                         TextFormField(
-                          onChanged: (Textvalue) {
-                            InputOnChange("ProductCode", Textvalue);
+                          onChanged: (textValue) {
+                            inputOnChange("ProductCode", textValue);
                           },
                           decoration: AppInputDecoration('Product Code'),
                         ),
                         SizedBox(height: 20),
                         TextFormField(
-                          onChanged: (Textvalue) {
-                            InputOnChange("Img", Textvalue);
+                          onChanged: (textValue) {
+                            inputOnChange("Img", textValue);
                           },
                           decoration: AppInputDecoration('Product Image'),
                         ),
                         SizedBox(height: 20),
                         TextFormField(
-                          onChanged: (Textvalue) {
-                            InputOnChange("UnitPrice", Textvalue);
+                          onChanged: (textValue) {
+                            inputOnChange("UnitPrice", textValue);
                           },
                           decoration: AppInputDecoration('Product Unit Price'),
                         ),
                         SizedBox(height: 20),
                         TextFormField(
-                          onChanged: (Textvalue) {
-                            InputOnChange("TotalPrice", Textvalue);
+                          onChanged: (textValue) {
+                            inputOnChange("TotalPrice", textValue);
                           },
                           decoration: AppInputDecoration('Total Price'),
                         ),
                         SizedBox(height: 20),
                         AppDropDownStyle(
                           DropdownButton(
-                            value: FormValues['Qty'],
+                            value: formValues['Qty'],
                             items: [
                               DropdownMenuItem(
-                                child: Text('Select Qt'),
                                 value: '',
+                                child: Text('Select Qt'),
                               ),
                               DropdownMenuItem(
-                                child: Text('1 pcs'),
                                 value: '1 pcs',
+                                child: Text('1 pcs'),
                               ),
                               DropdownMenuItem(
-                                child: Text('2 pcs'),
                                 value: '2 pcs',
+                                child: Text('2 pcs'),
                               ),
                               DropdownMenuItem(
-                                child: Text('3 pcs'),
                                 value: '3 pcs',
+                                child: Text('3 pcs'),
                               ),
                               DropdownMenuItem(
-                                child: Text('4 pcs'),
                                 value: '4 pcs',
+                                child: Text('4 pcs'),
                               ),
                             ],
-                            onChanged: (Textvalue) {
-                              InputOnChange('Qty', Textvalue);
+                            onChanged: (textValue) {
+                              inputOnChange('Qty', textValue);
                             },
                             underline: Container(),
                             isExpanded: true,
                           ),
                         ),
                         SizedBox(height: 20),
-                        Container(
-                          child: ElevatedButton(
-                            style: AppButtonStyle(),
-                            onPressed: () {
-                              FormOnSubmit();
-                            },
-                            child: SuccessButtonChild('Submit'),
-                          ),
+                        ElevatedButton(
+                          style: AppButtonStyle(),
+                          onPressed: () {
+                            formOnSubmit();
+                          },
+                          child: SuccessButtonChild('Submit'),
                         ),
                       ],
                     ),

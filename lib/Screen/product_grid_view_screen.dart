@@ -1,37 +1,37 @@
-import 'package:crud_project/Screen/ProductCreateScreen.dart';
-import 'package:crud_project/Screen/ProductUpdateScreen.dart';
-import 'package:crud_project/styl/style.dart';
+import 'package:crud_project/Screen/product_create_screen.dart';
+import 'package:crud_project/Screen/product_update_creen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../RestAPI/RestClient.dart';
+import '../RestAPI/rest_client.dart';
+import '../style/style.dart';
 
-class ProductgridViewscreen extends StatefulWidget {
-  const ProductgridViewscreen({super.key});
+class ProductGridViewScreen extends StatefulWidget {
+  const ProductGridViewScreen({super.key});
 
   @override
-  State<ProductgridViewscreen> createState() => _ProductgridViewscreenState();
+  State<ProductGridViewScreen> createState() => _ProductGridViewScreenState();
 }
 
-class _ProductgridViewscreenState extends State<ProductgridViewscreen> {
-  List ProductList = [];
-  bool Loading = true;
+class _ProductGridViewScreenState extends State<ProductGridViewScreen> {
+  List productList = [];
+  bool loading = true;
 
   @override
   void initState() {
-    CallData();
+    callData();
     super.initState();
   }
 
-  CallData() async {
-    Loading = true;
-    var data = await ProductGridViewListRequest();
+  callData() async {
+    loading = true;
+    var data = await productGridViewListRequest();
     setState(() {
-      ProductList = data;
-      Loading = false;
+      productList = data;
+      loading = false;
     });
   }
 
-  DeleteItem(id) async {
+  deleteItem(id) async {
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -41,9 +41,9 @@ class _ProductgridViewscreenState extends State<ProductgridViewscreen> {
             actions: [
               OutlinedButton(onPressed: () async {
                 Navigator.pop(context);
-                setState(() {Loading=true;});
-                await ProductDeleteRequest(id);
-               await CallData();
+                setState(() {loading=true;});
+                await productDeleteRequest(id);
+               await callData();
               }, child: Text('Yes')),
               OutlinedButton(onPressed: () {
                 Navigator.pop(context);
@@ -54,11 +54,11 @@ class _ProductgridViewscreenState extends State<ProductgridViewscreen> {
     );
   }
 
-  GotoUpdate(context,productItem){
+  gotoUpdate(context,productItem){
     Navigator.push(context,
         MaterialPageRoute(
             builder: (builder)=>
-                Productupdatescreen(productItem)
+                ProductUpdateScreen(productItem)
         )
     );
   }
@@ -79,15 +79,15 @@ class _ProductgridViewscreenState extends State<ProductgridViewscreen> {
         children: [
           ScreenBackground(context),
           Container(
-            child: Loading
+            child: loading
                 ? (Center(child: CircularProgressIndicator()))
                 : RefreshIndicator(
                     onRefresh: () async {
-                      await CallData();
+                      await callData();
                     },
                     child: (GridView.builder(
                       gridDelegate: ProductgridViewStyle(),
-                      itemCount: ProductList.length,
+                      itemCount: productList.length,
                       itemBuilder: (context, index) {
                         return Card(
                           child: Column(
@@ -95,7 +95,7 @@ class _ProductgridViewscreenState extends State<ProductgridViewscreen> {
                             children: [
                               Expanded(
                                 child: Image.network(
-                                  ProductList[index]['Img'],
+                                  productList[index]['Img'],
                                   fit: BoxFit.fill,
                                 ),
                               ),
@@ -104,12 +104,12 @@ class _ProductgridViewscreenState extends State<ProductgridViewscreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(ProductList[index]["ProductName"]),
+                                    Text(productList[index]["ProductName"]),
                                     SizedBox(height: 7),
                                     Text(
-                                      "Price" +
-                                          ProductList[index]["UnitPrice"] +
-                                          "BDT",
+                                      'Price' +
+                                          productList[index]['UnitPrice'] +
+                                          'BDT',
                                     ),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
@@ -117,7 +117,7 @@ class _ProductgridViewscreenState extends State<ProductgridViewscreen> {
                                         OutlinedButton(
                                           onPressed: () {
 
-                                            GotoUpdate(context,ProductList[index]);
+                                            gotoUpdate(context,productList[index]);
 
                                             },
                                           child: Icon(
@@ -129,7 +129,7 @@ class _ProductgridViewscreenState extends State<ProductgridViewscreen> {
                                         SizedBox(width: 4),
                                         OutlinedButton(
                                           onPressed: () {
-                                            DeleteItem(ProductList[index]['_id']);
+                                            deleteItem(productList[index]['_id']);
                                           },
                                           child: Icon(
                                             CupertinoIcons.delete,
@@ -156,7 +156,7 @@ class _ProductgridViewscreenState extends State<ProductgridViewscreen> {
             Navigator.push(context,
                 MaterialPageRoute(
                     builder: (builder)=>
-                        Productcreatescreen()
+                        ProductCreateScreen()
                 )
             );
           },
